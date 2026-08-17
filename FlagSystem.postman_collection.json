@@ -1,0 +1,154 @@
+{
+  "info": {
+    "name": "Feature Flag Management System",
+    "description": "Complete API collection for the Feature Flag Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "access_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [{ "listen": "test", "script": { "exec": ["const r = pm.response.json();", "pm.collectionVariables.set('access_token', r.access_token);"], "type": "text/javascript" } }],
+          "request": {
+            "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\": \"admin\", \"password\": \"Admin@123\"}" },
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/auth/me", "host": ["{{base_url}}"], "path": ["auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feature Flags",
+      "item": [
+        {
+          "name": "List Flags",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/flags/", "host": ["{{base_url}}"], "path": ["flags", ""] }
+          }
+        },
+        {
+          "name": "Create Flag",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Feature\",\n  \"key\": \"new_feature\",\n  \"description\": \"A brand new feature\",\n  \"environment_id\": 1,\n  \"rollout_percentage\": 50,\n  \"tags\": [\"beta\", \"ui\"]\n}" },
+            "url": { "raw": "{{base_url}}/flags/", "host": ["{{base_url}}"], "path": ["flags", ""] }
+          }
+        },
+        {
+          "name": "Toggle Flag",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/flags/1/toggle", "host": ["{{base_url}}"], "path": ["flags", "1", "toggle"] }
+          }
+        },
+        {
+          "name": "Evaluate Flag",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"key\": \"new_feature\",\n  \"environment_slug\": \"production\",\n  \"user_id\": 1\n}" },
+            "url": { "raw": "{{base_url}}/flags/evaluate", "host": ["{{base_url}}"], "path": ["flags", "evaluate"] }
+          }
+        },
+        {
+          "name": "Delete Flag",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/flags/1", "host": ["{{base_url}}"], "path": ["flags", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Environments",
+      "item": [
+        {
+          "name": "List Environments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/environments/", "host": ["{{base_url}}"], "path": ["environments", ""] }
+          }
+        },
+        {
+          "name": "Create Environment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"UAT\",\n  \"slug\": \"uat\",\n  \"description\": \"User Acceptance Testing\",\n  \"color\": \"#8b5cf6\"\n}" },
+            "url": { "raw": "{{base_url}}/environments/", "host": ["{{base_url}}"], "path": ["environments", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/analytics/dashboard", "host": ["{{base_url}}"], "path": ["analytics", "dashboard"] }
+          }
+        },
+        {
+          "name": "Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/analytics/audit-logs?limit=50", "host": ["{{base_url}}"], "path": ["analytics", "audit-logs"], "query": [{ "key": "limit", "value": "50" }] }
+          }
+        },
+        {
+          "name": "Usage Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/analytics/usage?days=7", "host": ["{{base_url}}"], "path": ["analytics", "usage"], "query": [{ "key": "days", "value": "7" }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/users/", "host": ["{{base_url}}"], "path": ["users", ""] }
+          }
+        },
+        {
+          "name": "List Roles",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{base_url}}/users/roles/list", "host": ["{{base_url}}"], "path": ["users", "roles", "list"] }
+          }
+        }
+      ]
+    }
+  ]
+}
